@@ -42,11 +42,15 @@
 #form-title {
     top: 15%;
     left: clamp(2rem,8vw,25rem);
+    width: calc(100% - clamp(2rem, 8vw, 25rem) - 4%);
+    text-align: left;
 }
 
 #function-title {
     bottom: clamp(1rem, 1vh, 2rem);
     right: 2%;
+    width: 94%;
+    text-align: right;
 }
 
 .hero h1 {
@@ -59,23 +63,48 @@
     -webkit-text-fill-color: transparent;
     /* -webkit-text-stroke: 5px rgb(0, 0, 0); */
 
-    font-size: clamp(6rem, 12vw, 15rem);
+    font-size: clamp(3rem, 12vw, 15rem);
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.hero h1 > span {
+    display: inline-block;
+    position: relative;
+    vertical-align: top;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: clamp(3rem, 18vw, 6.75rem);
+    }
+
+    #form-title {
+        left: 4%;
+        width: 92%;
+    }
+
+    #function-title {
+        right: 4%;
+        width: 92%;
+        bottom: 7%;
+    }
 }
 
 .hero h1::after {
     position: absolute;
-    top: 85%;
-    left: 50%;
+    top: var(--underline-top, 100%);
+    left: var(--underline-left, 0px);
 
     opacity: 0.6;
 
-    transform: translateX(-50%);
 
     content: "";
     display: block;
 
-    width: 60%;
+    width: var(--underline-width, 0px);
     height: 1.5px;
+    transition: left 450ms ease, top 450ms ease, width 450ms ease;
 
     background: linear-gradient(
         90deg,
@@ -89,6 +118,38 @@
     animation: gradientFlow 3s linear infinite;
 }
 
+.hero h1.is-shifting > span::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 35%, #ff5353 50%, transparent 65%);
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: titleColorWave var(--scramble-duration) linear 1 both;
+    animation-direction: var(--wave-direction, normal);
+}
+
+@keyframes titleColorWave {
+    from { background-position: 100% 0; }
+    to { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero h1::after {
+        transition: none;
+        animation: none;
+    }
+
+    .hero h1.is-shifting > span::before {
+        animation: none;
+        background: none;
+    }
+}
+
 @keyframes gradientFlow {
     0% {
         background-position: 200% 0;
@@ -97,10 +158,6 @@
     100% {
         background-position: -200% 0;
     }
-}
-
-.hero h1#function-title::after {
-    left:60%;
 }
 
 /* MOVE YOUR MOUSE */
@@ -160,6 +217,20 @@
 #mouse-thing img {
     aspect-ratio: 1;
     height: clamp(1.3rem, 1.9vw, 2rem);
+}
+
+@media (max-width: 600px) {
+    #mouse-thing {
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 92vw;
+        justify-content: center;
+    }
+
+    #mouse-thing p {
+        font-size: 0.75rem;
+    }
 }
 
 
