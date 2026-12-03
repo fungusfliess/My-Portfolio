@@ -1,14 +1,11 @@
 .about-section,
 .contact-section {
-    --panel-text: #e7e7e7;
-    --panel-muted: #a2a2a2;
-    --panel-line: rgba(215, 215, 215, 0.22);
     position: relative;
     isolation: isolate;
     width: 100%;
     min-height: 100vh;
     padding: clamp(5rem, 9vw, 10rem) 8vw;
-    background: radial-gradient(ellipse at 65% 0%, #323232 0%, #161616 38%, #0a0a0a 80%);
+    background: radial-gradient(ellipse at 65% 0%, var(--panel-glow) 0%, var(--panel-mid) 38%, var(--panel-base) 80%);
     border-top: 1px solid var(--panel-line);
 }
 
@@ -31,7 +28,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: linear-gradient(#bcbcbc08 1px, transparent 1px), linear-gradient(90deg, #bcbcbc08 1px, transparent 1px);
+    background-image: linear-gradient(var(--panel-grid) 1px, transparent 1px), linear-gradient(90deg, var(--panel-grid) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: linear-gradient(to right, transparent, black);
 }
@@ -68,7 +65,7 @@
     line-height: 1.15;
     letter-spacing: normal;
     overflow-wrap: anywhere;
-    background: linear-gradient(160deg, #fff 15%, #cacaca 50%, #797979);
+    background: var(--panel-heading);
     background-clip: text;
     -webkit-text-fill-color: transparent;
 
@@ -161,6 +158,3 @@
 @media (max-width: 480px) {
     .about-disciplines { grid-template-columns: minmax(0, 1fr); }
 }
-
-
-

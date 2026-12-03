@@ -68,7 +68,11 @@ function FittedHeroTitle({ id, text, label, shifting, waveDirection }) {
 }
 
 function Hero({ darkMode, setDarkMode }) {
-    const [titles, setTitles] = useState(HERO_TITLES[0]);
+    const [titles, setTitles] = useState(() =>
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? HERO_TITLES[0]
+            : HERO_TITLES[0].map(word => "0".repeat(word.length))
+    );
     const [resolvedTitles, setResolvedTitles] = useState(HERO_TITLES[0]);
     const [shifting, setShifting] = useState(false);
     const [waveDirections, setWaveDirections] = useState(["normal", "reverse"]);
@@ -79,44 +83,47 @@ function Hero({ darkMode, setDarkMode }) {
         let timeout;
         let interval;
 
+        function scrambleTo(nextIndex) {
+            setShifting(true);
+            const previous = HERO_TITLES[currentIndex];
+            const next = HERO_TITLES[nextIndex];
+            setWaveDirections(next.map((word, index) => {
+                const growing = word.length >= previous[index].length;
+                const leftToRight = index === 0 ? growing : !growing;
+                return leftToRight ? "normal" : "reverse";
+            }));
+            const lengths = next.map((word, index) => Math.max(word.length, previous[index].length));
+            setTitles(lengths.map(length => "0".repeat(length)));
+            let frame = 0;
+
+            interval = window.setInterval(() => {
+                frame += 1;
+                const progress = Math.max(0, (frame - 5) / 13);
+                setTitles(next.map((word, index) =>
+                    Array.from({ length: lengths[index] }, (_, character) => {
+                        if (character < Math.floor(progress * lengths[index])) {
+                            return word[character] || "";
+                        }
+                        return Math.random() < 0.5 ? "0" : "1";
+                    }).join("")
+                ));
+
+                if (frame >= 18) {
+                    window.clearInterval(interval);
+                    currentIndex = nextIndex;
+                    setTitles(next);
+                    setResolvedTitles(next);
+                    setShifting(false);
+                    scheduleNext();
+                }
+            }, SCRAMBLE_FRAME_MS);
+        }
+
         function scheduleNext() {
             timeout = window.setTimeout(() => {
-                setShifting(true);
-                // Pick any other pair, keeping the two headings in sync.
+                // Pick any other pair, keeping both headings in sync.
                 const nextIndex = (currentIndex + 1 + Math.floor(Math.random() * (HERO_TITLES.length - 1))) % HERO_TITLES.length;
-                const previous = HERO_TITLES[currentIndex];
-                const next = HERO_TITLES[nextIndex];
-                // Growing words sweep away from their anchored edge; shrinking words sweep back.
-                // Equal-length words use the same direction as growing words.
-                setWaveDirections(next.map((word, index) => {
-                    const growing = word.length >= previous[index].length;
-                    const leftToRight = index === 0 ? growing : !growing;
-                    return leftToRight ? "normal" : "reverse";
-                }));
-                const lengths = next.map((word, index) => Math.max(word.length, previous[index].length));
-                let frame = 0;
-
-                interval = window.setInterval(() => {
-                    frame += 1;
-                    const progress = Math.max(0, (frame - 5) / 13);
-                    setTitles(next.map((word, index) =>
-                        Array.from({ length: lengths[index] }, (_, character) => {
-                            if (character < Math.floor(progress * lengths[index])) {
-                                return word[character] || "";
-                            }
-                            return Math.random() < 0.5 ? "0" : "1";
-                        }).join("")
-                    ));
-
-                    if (frame >= 18) {
-                        window.clearInterval(interval);
-                        currentIndex = nextIndex;
-                        setTitles(next);
-                        setResolvedTitles(next);
-                        setShifting(false);
-                        scheduleNext();
-                    }
-                }, SCRAMBLE_FRAME_MS);
+                scrambleTo(nextIndex);
             }, WORD_HOLD_MS);
         }
 
@@ -126,10 +133,10 @@ function Hero({ darkMode, setDarkMode }) {
             setTitles(HERO_TITLES[currentIndex]);
             setResolvedTitles(HERO_TITLES[currentIndex]);
             setShifting(false);
-            if (!motionPreference.matches) scheduleNext();
+            if (!motionPreference.matches) scrambleTo(0);
         }
 
-        if (!motionPreference.matches) scheduleNext();
+        if (!motionPreference.matches) scrambleTo(0);
         motionPreference.addEventListener("change", handleMotionPreference);
         return () => {
             window.clearTimeout(timeout);
@@ -168,20 +175,29 @@ function Hero({ darkMode, setDarkMode }) {
                 <div className="row">
                     <h2>JERRY NING</h2>
 
-                    <img
-                        className="icon"
-                        src={`${import.meta.env.BASE_URL}images/GitHub.png`}
-                    />
+                    <a href="https://github.com/fungusfliess" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+                        <img
+                            className="icon"
+                            src={`${import.meta.env.BASE_URL}images/GitHub.png`}
+                            alt=""
+                        />
+                    </a>
 
-                    <img
-                        className="icon"
-                        src={`${import.meta.env.BASE_URL}images/Instagram Circle.png`}
-                    />
+                    <a href="https://www.instagram.com/fungusfliess/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+                        <img
+                            className="icon"
+                            src={`${import.meta.env.BASE_URL}images/Instagram Circle.png`}
+                            alt=""
+                        />
+                    </a>
 
-                    <img
-                        className="icon"
-                        src={`${import.meta.env.BASE_URL}images/LinkedIn.png`}
-                    />
+                    <a href="https://www.linkedin.com/in/jerry-ning/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+                        <img
+                            className="icon"
+                            src={`${import.meta.env.BASE_URL}images/LinkedIn.png`}
+                            alt=""
+                        />
+                    </a>
                 </div>
 
                 <p>PORTFOLIO / 2026</p>
@@ -221,3 +237,4 @@ function Hero({ darkMode, setDarkMode }) {
 }
 
 export default Hero;
+

@@ -1,0 +1,27 @@
+/* Shared neutral palette for the portfolio content panels. */
+.about-section,
+.contact-section,
+.projects-section {
+    --panel-text: #202020;
+    --panel-muted: #484848;
+    --panel-line: #00000038;
+    --panel-glow: #eeeeee;
+    --panel-mid: #c4c4c4;
+    --panel-base: #acacac;
+    --panel-grid: #0000000d;
+    --panel-heading: linear-gradient(160deg, #111 15%, #333 50%, #606060);
+    --panel-contact-heading: linear-gradient(175deg, #171717 10%, #404040 45%, #666 90%);
+}
+
+.home.dark-mode :is(.about-section, .contact-section, .projects-section),
+.projects-section.dark-mode {
+    --panel-text: #e7e7e7;
+    --panel-muted: #a2a2a2;
+    --panel-line: #d7d7d738;
+    --panel-glow: #323232;
+    --panel-mid: #161616;
+    --panel-base: #0a0a0a;
+    --panel-grid: #bcbcbc0d;
+    --panel-heading: linear-gradient(160deg, #fff 15%, #cacaca 50%, #797979);
+    --panel-contact-heading: linear-gradient(175deg, #f5f5f5 10%, #bababa 45%, #5b5b5b 90%);
+}

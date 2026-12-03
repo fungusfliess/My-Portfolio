@@ -70,6 +70,29 @@
     color:  #999999;
 }
 
+.home:not(.dark-mode) .project-footer,
+.home:not(.dark-mode) .copyright {
+    background-color: #838383;
+}
+
+.home:not(.dark-mode) .project-footer button,
+.home:not(.dark-mode) .copyright p {
+    color: #202020;
+}
+
+.home:not(.dark-mode) .project-footer p,
+.home:not(.dark-mode) .copyright p {
+    color: #000;
+}
+
+.home:not(.dark-mode) .project-footer button:hover {
+    color: white;
+}
+
+.home:not(.dark-mode) .project-footer::before {
+    background: linear-gradient(to top, #838383 0%, transparent 40%);
+}
+
 .project-footer::before{
     content: "";
 

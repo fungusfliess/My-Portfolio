@@ -84,34 +84,6 @@ function Home({ darkMode, setDarkMode }) {
             );
 
 
-            /* FORM comes in from left */
-
-            timeline.from(
-                "#form-title",
-                {
-                    x: -60,
-                    opacity: 0,
-                    duration: 0.8,
-                    ease: "power3.out"
-                },
-                "-=0.9"
-            );
-
-
-            /* FUNCTION comes in from right */
-
-            timeline.from(
-                "#function-title",
-                {
-                    x: 60,
-                    opacity: 0,
-                    duration: 0.8,
-                    ease: "power3.out"
-                },
-                "-=0.8"
-            );
-
-
             /* Top information appears */
 
             timeline.from(

@@ -3,7 +3,7 @@
     flex-direction: column;
     justify-content: center;
     overflow: hidden;
-    background: radial-gradient(ellipse at 25% 0%, #363636 0%, #161616 35%, #090909 80%);
+    background: radial-gradient(ellipse at 25% 0%, var(--panel-glow) 0%, var(--panel-mid) 35%, var(--panel-base) 80%);
 }
 
 .contact-section::before {
@@ -11,7 +11,7 @@
     position: absolute;
     z-index: -1;
     inset: 45% -50% -35%;
-    background-image: linear-gradient(#bdbdbd18 1px, transparent 1px), linear-gradient(90deg, #bdbdbd18 1px, transparent 1px);
+    background-image: linear-gradient(var(--panel-grid) 1px, transparent 1px), linear-gradient(90deg, var(--panel-grid) 1px, transparent 1px);
     background-size: 80px 80px;
     transform: perspective(500px) rotateX(60deg);
     mask-image: linear-gradient(transparent, black);
@@ -29,7 +29,7 @@
 }
 
 .contact-section .contact-title span {
-    background: linear-gradient(175deg, #f5f5f5 10%, #bababa 45%, #5b5b5b 90%);
+    background: var(--panel-contact-heading);
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -105,6 +105,3 @@
 @media (prefers-reduced-motion: reduce) {
     .contact-links a { transition: none; }
 }
-
-
-

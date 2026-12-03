@@ -1,6 +1,6 @@
 import "./About.css";
 import useRevealAnimation from "../hooks/useRevealAnimation.js";
-import portrait from "../assets/DSC_5953.jpg";
+import portrait from "../assets/DSC_5953.png";
 
 function About() {
     const scope = useRevealAnimation();

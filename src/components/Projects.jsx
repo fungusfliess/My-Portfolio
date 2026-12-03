@@ -27,7 +27,7 @@ function Projects({ darkMode = true, setDarkMode, goToSection }) {
     const [selectedProject, setSelectedProject] = useState(null);
     const projectTopRef = useRef(null);
 
-    const scope = useRevealAnimation();
+    const scope = useRevealAnimation(".reveal", selectedProject);
 
 
     function openProject(project) {

@@ -4,9 +4,9 @@
     padding: clamp(4.5rem, 8vw, 8rem) 8vw;
     position: relative;
     isolation: isolate;
-    background: radial-gradient(ellipse at 65% 0%, #323232 0%, #161616 38%, #0a0a0a 80%);
-    border-top: 1px solid #d7d7d738;
-    color: #e7e7e7;
+    background: radial-gradient(ellipse at 65% 0%, var(--panel-glow) 0%, var(--panel-mid) 38%, var(--panel-base) 80%);
+    border-top: 1px solid var(--panel-line);
+    color: var(--panel-text);
 }
 
 .projects-section::before {
@@ -15,7 +15,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: linear-gradient(#bcbcbc08 1px, transparent 1px), linear-gradient(90deg, #bcbcbc08 1px, transparent 1px);
+    background-image: linear-gradient(var(--panel-grid) 1px, transparent 1px), linear-gradient(90deg, var(--panel-grid) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: linear-gradient(black, transparent 70%);
 }
@@ -24,14 +24,14 @@
     max-width: 1500px;
     margin: 0 auto 3rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid #d7d7d738;
+    border-bottom: 1px solid var(--panel-line);
 }
 
 #root .projects-label {
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    color: #a2a2a2;
+    color: var(--panel-muted);
     font-size: 0.8rem;
     letter-spacing: 0.12em;
     line-height: 1.6;
@@ -54,13 +54,13 @@
     font-size: clamp(2.5rem, 6vw, 7rem);
     line-height: 1.1;
     overflow-wrap: anywhere;
-    background: linear-gradient(160deg, #fff 15%, #cacaca 50%, #797979);
+    background: var(--panel-heading);
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 #root .projects-intro {
-    color: #a2a2a2;
+    color: var(--panel-muted);
     font-size: 1rem;
     line-height: 1.8;
     max-width: 40rem;

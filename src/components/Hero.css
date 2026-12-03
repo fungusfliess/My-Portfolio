@@ -300,6 +300,16 @@
     margin-bottom: 10px;
 }
 
+#top-title .row a {
+    display: inline-flex;
+    align-items: center;
+}
+
+#top-title .row a:focus-visible {
+    outline: 2px solid #ff5353;
+    outline-offset: 3px;
+}
+
 /* CAR METADATA */
 
 #metadata {

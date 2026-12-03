@@ -429,10 +429,10 @@
 .final-gallery {
     display: grid;
 
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
 
     column-gap: 2.5vw;
-    row-gap: 4vw;
+    row-gap: clamp(1.5rem, 4vw, 4rem);
 
     padding: 3vw 3vw 6vw 3vw;
 
@@ -455,7 +455,7 @@
 .final-image-10 {
     grid-column: 1 / 6;
     grid-row: 1;
-    margin-left:2vw;
+    margin-left: 0;
 }
 
 
@@ -472,13 +472,14 @@
 
     color: #aaaaaa;
 
-    font-size: clamp(
-        0.7rem,
-        0.9vw,
-        1rem
-    );
+    min-width: 0;
+    font-size: 1rem;
 
     line-height: 1.8;
+}
+
+.clay-project .final-description p + p {
+    margin-top: 1.25rem;
 }
 
 
@@ -506,7 +507,7 @@
 
     width: 100%;
 
-    margin-top: -14vw;
+    margin-top: 0;
 }
 
 
@@ -534,8 +535,8 @@
 
     width: 85%;
 
-    margin-top: -5vw;
-    margin-left: 2vw;
+    margin-top: 0;
+    margin-left: 0;
 }
 
 
@@ -694,3 +695,63 @@
 /* Titles placed over project images stay white. */
 .clay-project.light-mode .hero-image h1,
 .clay-project.light-mode .hero-image h2 { color: white; }
+
+/* Keep the editorial rhythm without pulling images into adjacent text. */
+@media (max-width: 1000px) {
+    .clay-project .content {
+        padding-inline: clamp(1rem, 4vw, 2rem);
+    }
+
+    .clay-project .intro-section {
+        padding: 3rem 0;
+    }
+
+    .clay-project .intro-content,
+    .clay-project .process-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        padding-inline: 0;
+    }
+
+    .clay-project :is(.intro-text, .process-text) {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .clay-project .final-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+        padding: 2rem 0 3rem;
+    }
+
+    .clay-project .final-gallery > * {
+        grid-column: auto;
+        grid-row: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .clay-project .final-description {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        max-width: 65ch;
+    }
+
+    .clay-project .final-top-row {
+        gap: 1.5rem;
+        padding: 1.5rem 0 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .clay-project .final-gallery,
+    .clay-project .final-top-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .clay-project .final-gallery > * {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
