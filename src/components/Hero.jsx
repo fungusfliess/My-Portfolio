@@ -147,7 +147,6 @@ function Hero({ darkMode, setDarkMode }) {
             <FittedHeroTitle id="form-title" text={titles[0]} label={resolvedTitles[0]} shifting={shifting} waveDirection={waveDirections[0]} />
             <FittedHeroTitle id="function-title" text={titles[1]} label={resolvedTitles[1]} shifting={shifting} waveDirection={waveDirections[1]} />
 
-            <header className="hero-header">
             <div id="school-info">
 
                 <div className="row">
@@ -189,14 +188,12 @@ function Hero({ darkMode, setDarkMode }) {
 
             </div>
 
-            </header>
             <p className="scroll-text">
                         LEARN MORE <br />
                         ↓
             </p>
 
-            <div className="hero-stage">
-                <div className="highlight" />
+            <div className="highlight">
 
                 <div id="metadata">
                     <h2>HONDA NSX (NA1)</h2>

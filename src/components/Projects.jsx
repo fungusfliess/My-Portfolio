@@ -156,9 +156,11 @@ function Projects({ darkMode = true, setDarkMode, goToSection }) {
             ref={scope}
         >
 
-            <h1 className="projects-title reveal">
-                MY PROJECTS
-            </h1>
+            <header className="projects-heading reveal">
+                <p className="projects-label">PROJECTS / SELECTED WORK</p>
+                <h2 className="projects-title">MY PROJECTS</h2>
+                <p className="projects-intro">Software, digital models, and things built by hand.</p>
+            </header>
 
 
             <div className="projects-grid">

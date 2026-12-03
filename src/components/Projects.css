@@ -1,58 +1,84 @@
 .projects-section {
     width: 100%;
     min-height: 100vh;
-
-    padding: 8vw;
+    padding: clamp(4.5rem, 8vw, 8rem) 8vw;
     position: relative;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 65% 0%, #323232 0%, #161616 38%, #0a0a0a 80%);
+    border-top: 1px solid #d7d7d738;
+    color: #e7e7e7;
 }
 
 .projects-section::before {
+    content: '';
+    position: absolute;
     inset: 0;
-    background:linear-gradient(to top, black, transparent 20%), linear-gradient(to bottom, black, transparent 20%);
-    z-index:-1;
-    content:"";
-    position:absolute;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(#bcbcbc08 1px, transparent 1px), linear-gradient(90deg, #bcbcbc08 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(black, transparent 70%);
 }
 
-.projects-title {
-    font-family: "Julius Sans One Custom", sans-serif;
-    font-size: clamp(2rem, 6vw, 7rem);
-    top: 5%;
-
-    left: 50%;
-    transform: translateX(-50%);
-    position:absolute;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-
-    width: 90%;
+.projects-heading {
     max-width: 1500px;
-
-    margin: 6rem auto 0;
-}
-/* ============================================================
-   PROJECTS THEME + MOTION
-============================================================ */
-.projects-section {
-    background-color: #111111;
-    color: white;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    margin: 0 auto 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #d7d7d738;
 }
 
-.projects-section.light-mode {
-    background-color: #acacac;
-    color: black;
+#root .projects-label {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: #a2a2a2;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
 }
 
-.projects-section.light-mode::before {
-    background: linear-gradient(to top, #acacac, transparent 20%),
-                linear-gradient(to bottom, #acacac, transparent 20%);
+.projects-label::before {
+    content: '';
+    width: 1.5rem;
+    height: 2px;
+    background: #ff5353;
+    flex-shrink: 0;
 }
 
-.projects-section.light-mode .projects-title {
-    color: black;
+.projects-section .projects-title {
+    position: static;
+    transform: none;
+    margin: 1.5rem 0;
+    text-align: left;
+    font-family: 'Julius Sans One Custom', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 7rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    background: linear-gradient(160deg, #fff 15%, #cacaca 50%, #797979);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#root .projects-intro {
+    color: #a2a2a2;
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 40rem;
+}
+
+.projects-section .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+    .projects-section .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .projects-section .projects-grid { grid-template-columns: minmax(0, 1fr); }
 }

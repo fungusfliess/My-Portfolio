@@ -2,11 +2,8 @@ import "./ProjectCard.css";
 
 function ProjectCard({ title, description, image, imageStyle, onClick }) {
     return (
-        <button className="project-card reveal" onClick={onClick}>
-            <h3>{title}</h3>
-
-            <p>{description}</p>
-
+        <button type="button" className="project-card reveal" onClick={onClick}>
+            <span className="project-card-image">
             <img
                 src={image}
                 alt={title}
@@ -14,6 +11,12 @@ function ProjectCard({ title, description, image, imageStyle, onClick }) {
                 loading="eager"
                 decoding="async"
             />
+            </span>
+            <span className="project-card-content">
+                <span className="project-card-title">{title}</span>
+                <span className="project-card-description">{description}</span>
+                <span className="project-card-action">VIEW PROJECT</span>
+            </span>
         </button>
     );
 }
