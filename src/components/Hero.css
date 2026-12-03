@@ -438,3 +438,123 @@
     border-color: #FF5353;
 }
 
+
+/* Reserved layout tracks keep headings and technical labels clear of the car. */
+.hero {
+    width: 100%;
+    height: max(100svh, 850px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 18fr 14fr 40fr 20fr 8fr;
+    align-items: stretch;
+    justify-content: normal;
+    padding-inline: clamp(1.25rem, 4vw, 5rem);
+}
+
+.hero-header {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(8rem, 1fr);
+    gap: 2rem;
+    align-items: start;
+    padding-top: 2rem;
+    min-width: 0;
+}
+
+.hero #school-info,
+.hero #top-title {
+    position: static;
+    transform: none;
+    min-width: 0;
+    gap: 0.6rem;
+    font-size: clamp(0.75rem, 1vw, 1rem);
+}
+
+.hero #top-title { align-items: center; }
+.hero #top-title .row { flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.hero #top-title h2 { flex-basis: 100%; text-align: center; font-size: clamp(1.25rem, 2vw, 2rem); margin: 0; }
+.hero #top-title .row img { margin: 0; }
+.hero #school-info .row { gap: 0.5rem; }
+.hero .row #loo-logo { position: static; margin: 0; }
+.hero h2::after { content: none; }
+
+.hero #form-title,
+.hero #function-title {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    align-self: center;
+    font-size: clamp(2.5rem, min(10vw, 12vh), 12rem);
+    line-height: 1;
+    margin: 0;
+}
+.hero #form-title { grid-row: 2; text-align: left; }
+.hero #function-title { grid-row: 4; text-align: right; }
+
+.hero-stage {
+    grid-row: 3;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 3rem);
+    align-items: center;
+}
+
+.hero .highlight {
+    grid-column: 2;
+    grid-row: 1;
+    top: auto;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 580 / 390;
+}
+
+.hero #metadata {
+    grid-column: 3;
+    grid-row: 1;
+    position: static;
+    width: auto;
+    min-width: 0;
+    gap: 0.65rem;
+    padding-left: 1rem;
+    border-left: 1px solid #8886;
+    font-size: clamp(0.75rem, 1vw, 1rem);
+}
+.hero #metadata h2 { font-size: clamp(1rem, 1.5vw, 1.5rem); overflow-wrap: anywhere; }
+.hero #metadata p { margin: 0; }
+
+.hero #mouse-thing {
+    grid-column: 1;
+    grid-row: 1;
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    justify-content: start;
+    align-self: end;
+    padding-bottom: 1rem;
+}
+.hero #mouse-thing p { font-size: 0.75rem; }
+.hero .scroll-text {
+    grid-row: 5;
+    position: static;
+    justify-self: center;
+    align-self: start;
+    padding-top: 0.5rem;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .hero { height: max(100svh, 1000px); grid-template-rows: 20fr 12fr 42fr 18fr 8fr; }
+    .hero-header { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-top: 5.5rem; gap: 1rem; }
+    .hero #top-title { align-items: end; }
+    .hero #top-title .row { justify-content: end; }
+    .hero #top-title h2 { text-align: right; }
+    .hero-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 1.5rem; }
+    .hero .highlight { grid-column: 1; grid-row: 1; width: min(100%, 430px); height: 100%; max-width: 100%; justify-self: center; }
+    .hero #metadata { grid-column: 1; grid-row: 2; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; border-left: 0; padding: 0; }
+    .hero #metadata h2 { flex-basis: 100%; text-align: center; margin: 0; }
+    .hero #mouse-thing { display: none; }
+}
