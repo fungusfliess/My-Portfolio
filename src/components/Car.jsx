@@ -1068,6 +1068,12 @@ function Car({ darkMode }) {
 
         let animationFrameId;
 
+        let heroVisible = true;
+        const visibilityObserver = new IntersectionObserver(([entry]) => {
+            heroVisible = entry.isIntersecting;
+        });
+        visibilityObserver.observe(container);
+
 
         function animate() {
 
@@ -1079,6 +1085,11 @@ function Car({ darkMode }) {
 
             const currentTime =
                 performance.now();
+
+            if (!heroVisible || document.hidden) {
+                previousTime = currentTime;
+                return;
+            }
 
 
             // ====================================================
@@ -1712,6 +1723,8 @@ function Car({ darkMode }) {
         // ========================================================
 
         return function () {
+
+            visibilityObserver.disconnect();
 
             cancelAnimationFrame(
                 animationFrameId

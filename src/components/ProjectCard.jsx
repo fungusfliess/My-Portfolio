@@ -1,8 +1,10 @@
 import "./ProjectCard.css";
+import useProjectCardReveal from "../hooks/useProjectCardReveal.js";
 
 function ProjectCard({ title, description, image, imageStyle, onClick }) {
+    const cardRef = useProjectCardReveal(image);
     return (
-        <button type="button" className="project-card reveal" onClick={onClick}>
+        <button ref={cardRef} type="button" className="project-card" onClick={onClick}>
             <span className="project-card-image">
             <img
                 src={image}
